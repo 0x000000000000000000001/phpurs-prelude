@@ -1,12 +1,14 @@
 <?php
 
-$boolConj = function($a, $b) use (&$boolConj) {
+$boolConj = function ($a, $b) {
     return $a && $b;
 };
-$boolDisj = function($a, $b) use (&$boolDisj) {
+$boolDisj = function ($a, $b) {
     return $a || $b;
 };
-$boolNot = function($a) use (&$boolNot) { return !$a; };
+$boolNot = function ($a) {
+    return !$a;
+};
 
 $exports['boolConj'] = $boolConj;
 $exports['boolDisj'] = $boolDisj;

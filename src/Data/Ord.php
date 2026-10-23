@@ -1,11 +1,11 @@
 <?php
 
-$ordIntImpl = function($lt, $eq, $gt, $x, $y) use (&$ordIntImpl) {
+$ordIntImpl = function ($lt, $eq, $gt, $x, $y) {
     return $x < $y ? $lt : ($x === $y ? $eq : $gt);
 };
 $ordStringImpl = $ordIntImpl;
-$ordNumberImpl = function($lt, $eq, $gt, $x, $y) use (&$ordNumberImpl) {
-    return (float)$x < (float)$y ? $lt : ((float)$x === (float)$y ? $eq : $gt);
+$ordNumberImpl = function ($lt, $eq, $gt, $x, $y) {
+    return (float) $x < (float) $y ? $lt : ((float) $x === (float) $y ? $eq : $gt);
 };
 $ordCharImpl = $ordIntImpl;
 $ordBooleanImpl = $ordIntImpl;
@@ -16,8 +16,7 @@ $exports['ordNumberImpl'] = $ordNumberImpl;
 $exports['ordCharImpl'] = $ordCharImpl;
 $exports['ordBooleanImpl'] = $ordBooleanImpl;
 
-$ordArrayImpl = function($f, $xs, $ys) use (&$ordArrayImpl) {
-    
+$ordArrayImpl = function ($f, $xs, $ys) {
     $i = 0;
     $xlen = \count($xs);
     $ylen = \count($ys);
@@ -32,7 +31,7 @@ $ordArrayImpl = function($f, $xs, $ys) use (&$ordArrayImpl) {
     }
     if ($xlen === $ylen) {
         return 0;
-    } else if ($xlen > $ylen) {
+    } elseif ($xlen > $ylen) {
         return -1;
     } else {
         return 1;

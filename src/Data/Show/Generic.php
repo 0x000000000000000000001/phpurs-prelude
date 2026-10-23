@@ -1,6 +1,6 @@
 <?php
 
-$intercalate = function ($separator, $xs) use (&$intercalate) {
+$intercalate = function ($separator, $xs) {
     return implode($separator, $xs);
 };
 

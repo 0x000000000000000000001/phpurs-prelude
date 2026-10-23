@@ -1,9 +1,9 @@
 <?php
 
-$concatString = function($x, $y) use (&$concatString) {
+$concatString = function ($x, $y) {
     return $x . $y;
 };
-$concatArray = function($x, $y) use (&$concatArray) {
+$concatArray = function ($x, $y) {
     return \array_merge($x, $y);
 };
 

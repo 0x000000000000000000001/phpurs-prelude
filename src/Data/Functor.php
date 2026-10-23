@@ -1,6 +1,6 @@
 <?php
 
-$arrayMap = function($f, $arr) use (&$arrayMap) {
+$arrayMap = function ($f, $arr) {
     return array_map($f, $arr);
 };
 

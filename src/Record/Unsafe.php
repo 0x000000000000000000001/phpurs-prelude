@@ -1,14 +1,14 @@
 <?php
 
-$unsafeHas = function($label, $rec) use (&$unsafeHas) {
+$unsafeHas = function ($label, $rec) {
     return \is_array($rec) ? \array_key_exists($label, $rec) : \property_exists($rec, $label);
 };
 
-$unsafeGet = function($label, $rec) use (&$unsafeGet) {
-    return (\is_array($rec) ? ($rec[$label] ?? null) : ($rec->$label ?? null));
+$unsafeGet = function ($label, $rec) {
+    return \is_array($rec) ? $rec[$label] ?? null : $rec->$label ?? null;
 };
 
-$unsafeSet = function($label, $value, $rec) use (&$unsafeSet) {
+$unsafeSet = function ($label, $value, $rec) {
     if (\is_array($rec)) {
         $copy = $rec;
         $copy[$label] = $value;
@@ -19,7 +19,7 @@ $unsafeSet = function($label, $value, $rec) use (&$unsafeSet) {
     return $copy;
 };
 
-$unsafeDelete = function($label, $rec) use (&$unsafeDelete) {
+$unsafeDelete = function ($label, $rec) {
     if (\is_array($rec)) {
         $copy = $rec;
         unset($copy[$label]);

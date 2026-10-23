@@ -1,19 +1,28 @@
 <?php
 
-$showIntImpl = function($i) use (&$showIntImpl) { return (string)$i; };
-$showStringImpl = function($s) use (&$showStringImpl) { return json_encode($s); };
-$showNumberImpl = function($n) use (&$showNumberImpl) {
-    $str = (string)$n;
-    if (strpos($str, '.') === false && strpos($str, 'e') === false && strpos($str, 'E') === false && !is_nan($n)) {
+$showIntImpl = function ($i) {
+    return (string) $i;
+};
+$showStringImpl = function ($s) {
+    return json_encode($s);
+};
+$showNumberImpl = function ($n) {
+    $str = (string) $n;
+    if (
+        strpos($str, '.') === false &&
+        strpos($str, 'e') === false &&
+        strpos($str, 'E') === false &&
+        !is_nan($n)
+    ) {
         return $str . '.0';
     }
     return $str;
 };
-$showCharImpl = function($c) use (&$showCharImpl) {
+$showCharImpl = function ($c) {
     return "'" . $c . "'";
 };
-$showArrayImpl = function($f, $xs) use (&$showArrayImpl) {
-    return "[" . implode(",", array_map($f, $xs)) . "]";
+$showArrayImpl = function ($f, $xs) {
+    return '[' . implode(',', array_map($f, $xs)) . ']';
 };
 
 $exports['showIntImpl'] = $showIntImpl;

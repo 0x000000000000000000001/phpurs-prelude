@@ -1,13 +1,15 @@
 <?php
 
-$intDegree = function($x) use (&$intDegree) { return abs($x); };
-$intDiv = function($x, $y) use (&$intDiv) {
-    return (int)($x / $y);
+$intDegree = function ($x) {
+    return abs($x);
 };
-$intMod = function($x, $y) use (&$intMod) {
+$intDiv = function ($x, $y) {
+    return (int) ($x / $y);
+};
+$intMod = function ($x, $y) {
     return $x % $y;
 };
-$numDiv = function($x, $y) use (&$numDiv) {
+$numDiv = function ($x, $y) {
     return $x / $y;
 };
 

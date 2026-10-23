@@ -1,7 +1,7 @@
 <?php
 
-$throwErr = function($msg) {
-    return function() use ($msg) {
+$throwErr = function ($msg) {
+    return function () use ($msg) {
         throw new \Exception($msg);
     };
 };
