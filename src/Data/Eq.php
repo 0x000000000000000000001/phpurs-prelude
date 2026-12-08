@@ -11,10 +11,19 @@ $eqCharImpl = $eqIntImpl;
 $eqBooleanImpl = $eqIntImpl;
 
 $eqArrayImpl = function ($f, $xs, $ys) {
-    if (\count($xs) !== \count($ys)) {
+    $n = \count($xs);
+    if ($n !== \count($ys)) {
         return false;
     }
-    for ($i = 0; $i < \count($xs); $i++) {
+    if (
+        $f === ($GLOBALS['Data_Eq_eqIntImpl'] ?? null)
+        || $f === ($GLOBALS['Data_Eq_eqStringImpl'] ?? null)
+        || $f === ($GLOBALS['Data_Eq_eqCharImpl'] ?? null)
+        || $f === ($GLOBALS['Data_Eq_eqBooleanImpl'] ?? null)
+    ) {
+        return $xs === $ys;
+    }
+    for ($i = 0; $i < $n; $i++) {
         if (!$f($xs[$i], $ys[$i])) {
             return false;
         }
