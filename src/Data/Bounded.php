@@ -2,7 +2,7 @@
 
 $topInt = 2147483647;
 $bottomInt = -2147483648;
-$topChar = "\u{10FFFF}";
+$topChar = "\u{FFFF}";
 $bottomChar = "\u{0000}";
 $topNumber = INF;
 $bottomNumber = -INF;

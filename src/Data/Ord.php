@@ -2,10 +2,11 @@
 
 $exports['ordIntImpl'] = function ($lt, $eq, $gt) {
     static $std = null;
-    if (\class_exists(\Data\Ordering\Data_Ordering_LT::class, false)
-        && $lt === \Data\Ordering\Data_Ordering_LT::$instance
-        && $eq === \Data\Ordering\Data_Ordering_EQ::$instance
-        && $gt === \Data\Ordering\Data_Ordering_GT::$instance
+    if (
+        \class_exists(\Data\Ordering\Data_Ordering_LT::class, false) &&
+        $lt === \Data\Ordering\Data_Ordering_LT::$instance &&
+        $eq === \Data\Ordering\Data_Ordering_EQ::$instance &&
+        $gt === \Data\Ordering\Data_Ordering_GT::$instance
     ) {
         if ($std === null) {
             $std = static function ($x, $y = null) use ($lt, $eq, $gt) {
@@ -31,10 +32,11 @@ $exports['ordIntImpl'] = function ($lt, $eq, $gt) {
 };
 $exports['ordStringImpl'] = function ($lt, $eq, $gt) {
     static $std = null;
-    if (\class_exists(\Data\Ordering\Data_Ordering_LT::class, false)
-        && $lt === \Data\Ordering\Data_Ordering_LT::$instance
-        && $eq === \Data\Ordering\Data_Ordering_EQ::$instance
-        && $gt === \Data\Ordering\Data_Ordering_GT::$instance
+    if (
+        \class_exists(\Data\Ordering\Data_Ordering_LT::class, false) &&
+        $lt === \Data\Ordering\Data_Ordering_LT::$instance &&
+        $eq === \Data\Ordering\Data_Ordering_EQ::$instance &&
+        $gt === \Data\Ordering\Data_Ordering_GT::$instance
     ) {
         if ($std === null) {
             $std = static function ($x, $y = null) use ($lt, $eq, $gt) {
@@ -60,16 +62,21 @@ $exports['ordStringImpl'] = function ($lt, $eq, $gt) {
 };
 $exports['ordNumberImpl'] = function ($lt, $eq, $gt) {
     static $std = null;
-    if (\class_exists(\Data\Ordering\Data_Ordering_LT::class, false)
-        && $lt === \Data\Ordering\Data_Ordering_LT::$instance
-        && $eq === \Data\Ordering\Data_Ordering_EQ::$instance
-        && $gt === \Data\Ordering\Data_Ordering_GT::$instance
+    if (
+        \class_exists(\Data\Ordering\Data_Ordering_LT::class, false) &&
+        $lt === \Data\Ordering\Data_Ordering_LT::$instance &&
+        $eq === \Data\Ordering\Data_Ordering_EQ::$instance &&
+        $gt === \Data\Ordering\Data_Ordering_GT::$instance
     ) {
         if ($std === null) {
             $std = static function ($x, $y = null) use ($lt, $eq, $gt) {
                 if (\func_num_args() < 2) {
                     return static function ($y) use ($lt, $eq, $gt, $x) {
-                        return (float) $x < (float) $y ? $lt : ((float) $x === (float) $y ? $eq : $gt);
+                        return (float) $x < (float) $y
+                            ? $lt
+                            : ((float) $x === (float) $y
+                                ? $eq
+                                : $gt);
                     };
                 }
                 return (float) $x < (float) $y ? $lt : ((float) $x === (float) $y ? $eq : $gt);
@@ -88,10 +95,11 @@ $exports['ordNumberImpl'] = function ($lt, $eq, $gt) {
 };
 $exports['ordCharImpl'] = function ($lt, $eq, $gt) {
     static $std = null;
-    if (\class_exists(\Data\Ordering\Data_Ordering_LT::class, false)
-        && $lt === \Data\Ordering\Data_Ordering_LT::$instance
-        && $eq === \Data\Ordering\Data_Ordering_EQ::$instance
-        && $gt === \Data\Ordering\Data_Ordering_GT::$instance
+    if (
+        \class_exists(\Data\Ordering\Data_Ordering_LT::class, false) &&
+        $lt === \Data\Ordering\Data_Ordering_LT::$instance &&
+        $eq === \Data\Ordering\Data_Ordering_EQ::$instance &&
+        $gt === \Data\Ordering\Data_Ordering_GT::$instance
     ) {
         if ($std === null) {
             $std = static function ($x, $y = null) use ($lt, $eq, $gt) {
@@ -117,10 +125,11 @@ $exports['ordCharImpl'] = function ($lt, $eq, $gt) {
 };
 $exports['ordBooleanImpl'] = function ($lt, $eq, $gt) {
     static $std = null;
-    if (\class_exists(\Data\Ordering\Data_Ordering_LT::class, false)
-        && $lt === \Data\Ordering\Data_Ordering_LT::$instance
-        && $eq === \Data\Ordering\Data_Ordering_EQ::$instance
-        && $gt === \Data\Ordering\Data_Ordering_GT::$instance
+    if (
+        \class_exists(\Data\Ordering\Data_Ordering_LT::class, false) &&
+        $lt === \Data\Ordering\Data_Ordering_LT::$instance &&
+        $eq === \Data\Ordering\Data_Ordering_EQ::$instance &&
+        $gt === \Data\Ordering\Data_Ordering_GT::$instance
     ) {
         if ($std === null) {
             $std = static function ($x, $y = null) use ($lt, $eq, $gt) {

@@ -16,10 +16,10 @@ $eqArrayImpl = function ($f, $xs, $ys) {
         return false;
     }
     if (
-        $f === ($GLOBALS['Data_Eq_eqIntImpl'] ?? null)
-        || $f === ($GLOBALS['Data_Eq_eqStringImpl'] ?? null)
-        || $f === ($GLOBALS['Data_Eq_eqCharImpl'] ?? null)
-        || $f === ($GLOBALS['Data_Eq_eqBooleanImpl'] ?? null)
+        $f === ($GLOBALS['Data_Eq_eqIntImpl'] ?? null) ||
+        $f === ($GLOBALS['Data_Eq_eqStringImpl'] ?? null) ||
+        $f === ($GLOBALS['Data_Eq_eqCharImpl'] ?? null) ||
+        $f === ($GLOBALS['Data_Eq_eqBooleanImpl'] ?? null)
     ) {
         return $xs === $ys;
     }
