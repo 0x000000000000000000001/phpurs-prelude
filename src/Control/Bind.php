@@ -1,6 +1,10 @@
 <?php
+declare(strict_types=1);
 
-$arrayBind = function ($xs, $f) {
+namespace Control\Bind;
+
+function arrayBind(array $xs, callable $f): array
+{
     $r = [];
     foreach ($xs as $x) {
         foreach ($f($x) as $y) {
@@ -8,7 +12,4 @@ $arrayBind = function ($xs, $f) {
         }
     }
     return $r;
-};
-
-$exports['arrayBind'] = $arrayBind;
-return $exports;
+}

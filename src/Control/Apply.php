@@ -1,6 +1,10 @@
 <?php
+declare(strict_types=1);
 
-$arrayApply = function ($fs, $xs) {
+namespace Control\Apply;
+
+function arrayApply(array $fs, array $xs): array
+{
     $r = [];
     foreach ($fs as $f) {
         foreach ($xs as $x) {
@@ -8,7 +12,4 @@ $arrayApply = function ($fs, $xs) {
         }
     }
     return $r;
-};
-
-$exports['arrayApply'] = $arrayApply;
-return $exports;
+}

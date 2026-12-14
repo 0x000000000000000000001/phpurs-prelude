@@ -1,8 +1,9 @@
 <?php
+declare(strict_types=1);
 
-$unsafeCoerce = function ($arg) {
+namespace Data\Symbol;
+
+function unsafeCoerce(mixed $arg): mixed
+{
     return $arg;
-};
-
-$exports['unsafeCoerce'] = $unsafeCoerce;
-return $exports;
+}

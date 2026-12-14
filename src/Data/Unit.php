@@ -1,6 +1,6 @@
 <?php
+declare(strict_types=1);
 
-$unit = 1;
+namespace Data\Unit;
 
-$exports['unit'] = $unit;
-return $exports;
+const unit = 1;

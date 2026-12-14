@@ -1,16 +1,11 @@
 <?php
+declare(strict_types=1);
 
-$topInt = 2147483647;
-$bottomInt = -2147483648;
-$topChar = "\u{FFFF}";
-$bottomChar = "\u{0000}";
-$topNumber = INF;
-$bottomNumber = -INF;
+namespace Data\Bounded;
 
-$exports['topInt'] = $topInt;
-$exports['bottomInt'] = $bottomInt;
-$exports['topChar'] = $topChar;
-$exports['bottomChar'] = $bottomChar;
-$exports['topNumber'] = $topNumber;
-$exports['bottomNumber'] = $bottomNumber;
-return $exports;
+const topInt = 2147483647;
+const bottomInt = -2147483648;
+const topChar = "\u{FFFF}";
+const bottomChar = "\u{0000}";
+const topNumber = \INF;
+const bottomNumber = -\INF;

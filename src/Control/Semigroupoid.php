@@ -1,10 +1,9 @@
 <?php
+declare(strict_types=1);
 
-$exports = [];
+namespace Control\Semigroupoid;
 
-$_composeImpl = function ($f, $g, $a) {
+function composeImpl(callable $f, callable $g, mixed $a): mixed
+{
     return $f($g($a));
-};
-
-$exports['composeImpl'] = $_composeImpl;
-return $exports;
+}

@@ -1,12 +1,14 @@
 <?php
+declare(strict_types=1);
 
-$arrayExtend = function ($f, $xs) {
+namespace Control\Extend;
+
+function arrayExtend(callable $f, array $xs): array
+{
     $r = [];
-    for ($i = 0; $i < \count($xs); $i++) {
+    $len = \count($xs);
+    for ($i = 0; $i < $len; $i++) {
         $r[] = $f(\array_slice($xs, $i));
     }
     return $r;
-};
-
-$exports['arrayExtend'] = $arrayExtend;
-return $exports;
+}

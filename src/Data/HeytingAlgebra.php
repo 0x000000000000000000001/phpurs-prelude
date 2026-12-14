@@ -1,16 +1,19 @@
 <?php
+declare(strict_types=1);
 
-$boolConj = function ($a, $b) {
+namespace Data\HeytingAlgebra;
+
+function boolConj(bool $a, bool $b): bool
+{
     return $a && $b;
-};
-$boolDisj = function ($a, $b) {
-    return $a || $b;
-};
-$boolNot = function ($a) {
-    return !$a;
-};
+}
 
-$exports['boolConj'] = $boolConj;
-$exports['boolDisj'] = $boolDisj;
-$exports['boolNot'] = $boolNot;
-return $exports;
+function boolDisj(bool $a, bool $b): bool
+{
+    return $a || $b;
+}
+
+function boolNot(bool $a): bool
+{
+    return !$a;
+}

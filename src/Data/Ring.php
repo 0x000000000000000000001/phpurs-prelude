@@ -1,12 +1,14 @@
 <?php
+declare(strict_types=1);
 
-$intSub = function ($a, $b) {
+namespace Data\Ring;
+
+function intSub(int $a, int $b): int
+{
+    return ((($a & 0xffffffff) - ($b & 0xffffffff)) << 32) >> 32;
+}
+
+function numSub(float $a, float $b): float
+{
     return $a - $b;
-};
-$numSub = function ($a, $b) {
-    return (float) ($a - $b);
-};
-
-$exports['intSub'] = $intSub;
-$exports['numSub'] = $numSub;
-return $exports;
+}

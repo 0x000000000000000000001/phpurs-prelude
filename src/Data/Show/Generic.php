@@ -1,8 +1,9 @@
 <?php
+declare(strict_types=1);
 
-$intercalate = function ($separator, $xs) {
-    return implode($separator, $xs);
-};
+namespace Data\Show\Generic;
 
-$exports['intercalate'] = $intercalate;
-return $exports;
+function intercalate(string $separator, array $xs): string
+{
+    return \implode($separator, $xs);
+}

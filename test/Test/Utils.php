@@ -1,10 +1,9 @@
 <?php
+declare(strict_types=1);
 
-$throwErr = function ($msg) {
-    return function () use ($msg) {
-        throw new \Exception($msg);
-    };
-};
+namespace Test\Utils;
 
-$exports['throwErr'] = $throwErr;
-return $exports;
+function throwErr(string $msg, mixed $_unit): never
+{
+    throw new \Exception($msg);
+}

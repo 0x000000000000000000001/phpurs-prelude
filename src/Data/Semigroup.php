@@ -1,12 +1,14 @@
 <?php
+declare(strict_types=1);
 
-$concatString = function ($x, $y) {
+namespace Data\Semigroup;
+
+function concatString(string $x, string $y): string
+{
     return $x . $y;
-};
-$concatArray = function ($x, $y) {
-    return \array_merge($x, $y);
-};
+}
 
-$exports['concatString'] = $concatString;
-$exports['concatArray'] = $concatArray;
-return $exports;
+function concatArray(array $x, array $y): array
+{
+    return \array_merge($x, $y);
+}
